@@ -2,10 +2,22 @@ import { Bell, Calendar } from 'lucide-react';
 import { useState } from 'react';
 import { useAlerts } from '../../features/drugs/hooks/useAlerts';
 import type { LowStockDrug, ExpiringDrug } from '../../features/drugs/types/Drug.types';
+import { authService } from '../../services/authService';
+
+function getInitials(name: string) {
+  return name
+    .trim()
+    .split(/\s+/)
+    .map((word) => word[0])
+    .join('')
+    .slice(0, 2)
+    .toUpperCase();
+}
 
 export default function Navbar() {
   const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
   const { lowStock, expiring, summary, loading } = useAlerts();
+  const currentUser = authService.getCurrentUser();
 
   const hasNotifications = summary?.total_low_stock || summary?.total_expiring;
 
@@ -37,7 +49,7 @@ export default function Navbar() {
         {/* Date Display */}
         <div className="flex items-center gap-1.5 text-sm text-slate-500 px-3 py-1.5 rounded-full bg-slate-50">
           <Calendar className="w-3.5 h-3.5" />
-          <span>{new Date().toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric' })}</span>
+          <span>{new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })}</span>
         </div>
 
         {/* Notification Dropdown */}
@@ -95,11 +107,12 @@ export default function Navbar() {
           type="button"
           className="relative flex items-center rounded-full focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
         >
-          <img
-            className="w-9 h-9 rounded-full object-cover border border-slate-200"
-            src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?q=80&w=200&auto=format&fit=crop"
-            alt="User profile"
-          />
+          <span
+            className="w-9 h-9 rounded-full border border-slate-200 bg-blue-100 text-blue-700 flex items-center justify-center text-xs font-bold"
+            aria-label="User profile"
+          >
+            {currentUser?.nama_user ? getInitials(currentUser.nama_user) : '?'}
+          </span>
         </button>
       </div>
     </header>

@@ -12,6 +12,7 @@ import { cn, formatCurrency } from "../utils/utils";
 import { useAlerts } from "../features/drugs/hooks/useAlerts";
 import { useReports } from "../features/reports/hooks/useReports";
 import { transactionService } from "../services/transactionService";
+import { authService } from "../services/authService";
 import type { TodayTransactionResponse } from "../features/transactions/types/transaction.types";
 
 import { DashboardHeader } from "../features/dashboard/components/DashboardHeader";
@@ -19,7 +20,8 @@ import { MedicationTable } from "../features/dashboard/components/MedicationTabl
 import { SalesChart } from "../features/dashboard/components/SalesChart";
 
 export default function DashboardPage() {
-  const [currentUserRole] = useState<"ADMIN" | "OWNER">("ADMIN");
+  const currentUser = authService.getCurrentUser();
+  const isKasir = currentUser?.role === "kasir";
   const { lowStock, expiring, summary } = useAlerts();
   const { salesSummary, drugRanking, fetchSalesSummary, fetchDrugRanking } =
     useReports();
@@ -35,10 +37,12 @@ export default function DashboardPage() {
   }, []);
 
   useEffect(() => {
-    fetchSalesSummary({ group_by: "daily" });
-    fetchDrugRanking();
+    if (!isKasir) {
+      fetchSalesSummary({ group_by: "daily" });
+      fetchDrugRanking();
+    }
     fetchToday();
-  }, [fetchSalesSummary, fetchDrugRanking, fetchToday]);
+  }, [isKasir, fetchSalesSummary, fetchDrugRanking, fetchToday]);
 
   const dashboardAlerts = [
     ...lowStock.slice(0, 3).map((item) => ({
@@ -67,7 +71,7 @@ export default function DashboardPage() {
   return (
     <div className="space-y-5 pb-10">
       {}
-      <DashboardHeader role={currentUserRole} />
+      <DashboardHeader role={currentUser?.role ?? "admin"} name={currentUser?.nama_user} />
 
       {}
       <section className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
@@ -131,7 +135,7 @@ export default function DashboardPage() {
         </article>
       </section>
 
-      {}
+      {!isKasir && (
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
         <SalesChart data={salesSummary?.chart_data ?? []} />
 
@@ -228,13 +232,15 @@ export default function DashboardPage() {
           </a>
         </aside>
       </div>
+      )}
 
-      {}
+      {!isKasir && (
       <MedicationTable
         topData={drugRanking?.top_medicines ?? []}
         bottomData={drugRanking?.bottom_medicines ?? []}
         filterParams={{ group_by: "monthly" }}
       />
+      )}
     </div>
   );
 }

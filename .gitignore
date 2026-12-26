@@ -25,8 +25,12 @@ dist-ssr
 
 # *.md
 *.opencode/
+*.claude
 *.jsonc
 
 # Demo recordings
 .env.demo
 demo-out/
+
+# graphify
+graphify-out/

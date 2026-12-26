@@ -16,6 +16,19 @@ function receiptNo(id: number | string) {
   return `MDX-${String(id).padStart(6, "0")}`;
 }
 
+const PAYMENT_LABELS: Record<string, string> = {
+  tunai: "Cash",
+  qris: "QRIS",
+  debit: "Debit Card",
+  kredit: "Credit Card",
+  transfer: "Bank Transfer",
+};
+
+function paymentLabel(method?: string | null) {
+  if (!method) return "Cash";
+  return PAYMENT_LABELS[method] ?? method;
+}
+
 const ReceiptModal = React.forwardRef<HTMLDivElement, ReceiptModalProps>(
   ({ isOpen, onClose, receiptData, loadingReceipt, onPrintReceipt }, ref) => {
     const [customerPhone, setCustomerPhone] = useState("");
@@ -184,7 +197,7 @@ const ReceiptModal = React.forwardRef<HTMLDivElement, ReceiptModalProps>(
                       <div className="flex justify-between gap-3">
                         <span className="text-slate-500">Payment Method</span>
                         <span className="font-semibold uppercase">
-                          {receiptData.metode_pembayaran || 'Cash'}
+                          {paymentLabel(receiptData.metode_pembayaran)}
                         </span>
                       </div>
                       <div className="flex justify-between gap-3">

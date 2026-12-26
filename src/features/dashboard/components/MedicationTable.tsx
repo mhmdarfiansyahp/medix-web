@@ -136,7 +136,7 @@ export function MedicationTable({
                   <td className="py-3 px-6">
                     <div className="flex items-center justify-end gap-3">
                       <span className="font-semibold tabular-nums text-slate-800">
-                        {item.total_terjual.toLocaleString("en-US")}
+                        {item.total_terjual.toLocaleString("id-ID")}
                       </span>
                       <span className="h-1.5 w-20 shrink-0 overflow-hidden rounded-full bg-slate-100">
                         <span
