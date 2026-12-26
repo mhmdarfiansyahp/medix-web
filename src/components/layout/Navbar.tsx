@@ -19,7 +19,7 @@ export default function Navbar() {
   const { lowStock, expiring, summary, loading } = useAlerts();
   const currentUser = authService.getCurrentUser();
 
-  const hasNotifications = summary?.total_low_stock || summary?.total_expiring;
+  const hasNotifications = Boolean(summary?.total_low_stock || summary?.total_expiring);
 
   return (
     <header className="h-16 bg-white border-b border-slate-200 px-6 flex items-center justify-between sticky top-0 z-10">

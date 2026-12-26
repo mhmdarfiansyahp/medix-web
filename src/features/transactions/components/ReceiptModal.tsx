@@ -201,7 +201,7 @@ const ReceiptModal = React.forwardRef<HTMLDivElement, ReceiptModalProps>(
                         </span>
                       </div>
                       <div className="flex justify-between gap-3">
-                        <span className="text-slate-500">Cash Received</span>
+                        <span className="text-slate-500">Amount Paid</span>
                         <span className="font-semibold">
                           {formatCurrency(receiptData.uang_diterima && receiptData.uang_diterima > 0 ? receiptData.uang_diterima : (receiptData.total_harga + (receiptData.kembalian ?? 0)))}
                         </span>

@@ -15,9 +15,16 @@ import {
 } from 'lucide-react';
 
 import type { NavItem } from '../../types/navigation.types';
+import type { UserRole } from '../../features/users/types/user.types';
 import { authService } from '../../services/authService';
 import { hasPermission, type RoutePermission } from '../../utils/role';
 import { useAlerts } from '../../features/drugs/hooks/useAlerts';
+
+const ROLE_LABEL: Record<UserRole, string> = {
+    admin: 'Admin',
+    kasir: 'Cashier',
+    owner: 'Owner',
+};
 
 const SIDEBAR_COLLAPSED_KEY = 'medix_sidebar_collapsed';
 
@@ -351,8 +358,8 @@ export default function Sidebar() {
                             <p className="text-sm font-semibold text-slate-800 truncate">
                                 {user?.nama_user || 'User'}
                             </p>
-                            <p className="text-xs text-slate-400 truncate capitalize">
-                                {user?.role || 'Unknown'}
+                            <p className="text-xs text-slate-400 truncate">
+                                {user?.role ? ROLE_LABEL[user.role] : 'Unknown'}
                             </p>
                         </div>
                     )}
