@@ -1,75 +1,54 @@
-# React + TypeScript + Vite
+# Medix Web
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Web frontend for Medix, a pharmacy management system: point-of-sale checkout, drug inventory, stock/expiry alerts, sales reports, and user management, with role-based access for admin, cashier (kasir), and owner.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Dashboard** — today's sales summary, revenue/volume trends, top/bottom selling medications, stock & expiry alerts (role-aware: cashiers see only today's summary).
+- **Transactions (POS)** — cart-based checkout, cash/QRIS/debit/credit/transfer payment, printable receipt, email/WhatsApp receipt sharing.
+- **Drug management** — CRUD for medicines and drug categories, barcode lookup, low-stock and expiring-soon alerts.
+- **Reports** — sales summary and drug ranking charts, Excel export.
+- **User management** — CRUD for system users with role-based permissions.
+- **Auth** — login, forgot/reset password, profile management.
 
-## React Compiler
+## Tech stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React 19 + TypeScript, built with Vite 8
+- Tailwind CSS v4 (`@tailwindcss/vite`)
+- `react-router-dom` v7 for routing
+- `@tanstack/react-table` for tables
+- `recharts` for charts
+- `sweetalert2` for alerts/dialogs
 
-## Expanding the ESLint configuration
+## Getting started
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm install
+npm run dev      # start dev server (http://localhost:5173)
+npm run build    # tsc -b && vite build
+npm run lint     # eslint .
+npm run preview  # preview production build
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Set the API base URL in a `.env` file if it differs from the default:
 
 ```
+VITE_API_BASE_URL=http://localhost:8080/api/v1
+```
+
+The app expects the Medix backend running on port 8080 — see [medix-be](https://github.com/mhmdarfiansyahp/medix-be).
+
+## Project structure
+
+```
+src/
+  components/   # shared / layout components
+  features/     # feature-scoped code (components, hooks, types)
+  pages/        # route-level page components
+  routes/       # routing + guards
+  services/     # API clients and service modules
+  types/        # shared/global types
+  utils/        # utilities
+```
+
+See `AGENTS.md` for detailed conventions (API client, auth, role permissions, folder structure).

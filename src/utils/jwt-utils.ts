@@ -1,12 +1,12 @@
-export function decodeToken(token: string): { exp?: number; iat?: number; sub?: string; role?: string; [key: string]: any } | null {
+export function decodeToken(token: string): { exp?: number; iat?: number; sub?: string; role?: string; [key: string]: unknown } | null {
     try {
         const parts = token.split('.');
         if (parts.length !== 3) return null;
-        
+
         const payload = parts[1];
         const decoded = atob(payload.replace(/-/g, '+').replace(/_/g, '/'));
         return JSON.parse(decoded);
-    } catch (error) {
+    } catch {
         return null;
     }
 }

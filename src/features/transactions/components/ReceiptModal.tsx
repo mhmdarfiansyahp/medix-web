@@ -197,19 +197,19 @@ const ReceiptModal = React.forwardRef<HTMLDivElement, ReceiptModalProps>(
                       <div className="flex justify-between gap-3">
                         <span className="text-slate-500">Payment Method</span>
                         <span className="font-semibold uppercase">
-                          {paymentLabel(receiptData.metode_pembayaran)}
+                          {paymentLabel(receiptData.metode_bayar)}
                         </span>
                       </div>
                       <div className="flex justify-between gap-3">
                         <span className="text-slate-500">Cash Received</span>
                         <span className="font-semibold">
-                          {formatCurrency(receiptData.jumlah_bayar && receiptData.jumlah_bayar > 0 ? receiptData.jumlah_bayar : (receiptData.total_harga + (receiptData.kembalian ?? 0)))}
+                          {formatCurrency(receiptData.uang_diterima && receiptData.uang_diterima > 0 ? receiptData.uang_diterima : (receiptData.total_harga + (receiptData.kembalian ?? 0)))}
                         </span>
                       </div>
                       <div className="flex justify-between gap-3">
                         <span className="text-slate-500">Change</span>
                         <span className="font-semibold">
-                          {formatCurrency(receiptData.kembalian ?? Math.max(0, (receiptData.jumlah_bayar && receiptData.jumlah_bayar > 0 ? receiptData.jumlah_bayar : receiptData.total_harga) - receiptData.total_harga))}
+                          {formatCurrency(receiptData.kembalian ?? Math.max(0, (receiptData.uang_diterima && receiptData.uang_diterima > 0 ? receiptData.uang_diterima : receiptData.total_harga) - receiptData.total_harga))}
                         </span>
                       </div>
                     </div>

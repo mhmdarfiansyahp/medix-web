@@ -49,7 +49,7 @@ export default function Navbar() {
         {/* Date Display */}
         <div className="flex items-center gap-1.5 text-sm text-slate-500 px-3 py-1.5 rounded-full bg-slate-50">
           <Calendar className="w-3.5 h-3.5" />
-          <span>{new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })}</span>
+          <span>{new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}</span>
         </div>
 
         {/* Notification Dropdown */}

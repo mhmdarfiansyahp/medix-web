@@ -207,8 +207,7 @@ export default function TransactionsPage({ readOnly = false }: { readOnly?: bool
           id_obat: item.drug.id_obat,
           jumlah: item.quantity,
         })),
-        metode_pembayaran: method,
-        jumlah_bayar: cashReceived,
+        metode_bayar: method,
         uang_diterima: cashReceived,
       });
       showToast("Transaction completed successfully");

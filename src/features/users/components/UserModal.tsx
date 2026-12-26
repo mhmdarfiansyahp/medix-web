@@ -4,6 +4,7 @@ import { X } from "lucide-react";
 import {
     isUserActive,
     type User,
+    type UserRole,
     type FormUserRole,
     type UserStatus,
     type CreateUserRequest,
@@ -84,7 +85,7 @@ export const UserModal: React.FC<UserModalProps> = ({
                     nama_user: namaUser,
                     email: email || null,
                     no_telp: noTelp || null,
-                    role: role as any,
+                    role: role as UserRole,
                     username,
                     status: statusNumber,
                 };
@@ -99,7 +100,7 @@ export const UserModal: React.FC<UserModalProps> = ({
                     nama_user: namaUser,
                     email: email || null,
                     no_telp: noTelp || null,
-                    role: role as any,
+                    role: role as UserRole,
                     username,
                     password,
                     status: statusNumber,
@@ -109,9 +110,9 @@ export const UserModal: React.FC<UserModalProps> = ({
             }
 
             onSuccess();
-        } catch (err: any) {
+        } catch (err: unknown) {
             setError(
-                err?.message ||
+                (err instanceof Error && err.message) ||
                 (isEdit
                     ? "Failed to update user."
                     : "Failed to create user.")

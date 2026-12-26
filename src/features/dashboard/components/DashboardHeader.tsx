@@ -19,7 +19,7 @@ export function DashboardHeader({ role, name }: { role: UserRole; name?: string 
                 <div className="hidden md:block bg-emerald-50 border border-emerald-100 rounded-xl px-4 py-3">
                     <p className="text-xs font-medium text-emerald-700">Today's Summary</p>
                     <p className="text-lg font-bold text-emerald-900">
-                        {new Date().toLocaleDateString('id-ID', { weekday: 'short', month: 'short', day: 'numeric' })}
+                        {new Date().toLocaleDateString('en-GB', { weekday: 'short', month: 'short', day: 'numeric' })}
                     </p>
                 </div>
             )}
